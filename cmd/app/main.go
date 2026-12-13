@@ -14,13 +14,10 @@ import (
 	"github.com/pre-deploy/sync-service/internal/domain"
 	"github.com/pre-deploy/sync-service/internal/storage/postgres"
 
+	"github.com/pre-deploy/sync-service/internal/transport"
 	httptransport "github.com/pre-deploy/sync-service/internal/transport/http"
 	httphandlers "github.com/pre-deploy/sync-service/internal/transport/http/handlers"
 )
-
-type Runner interface {
-	Run(ctx context.Context) error
-}
 
 func main() {
 	exitCode := 0
@@ -71,7 +68,7 @@ func main() {
 	httpServer := httptransport.NewServer(cfg.HTTP, router, logger)
 
 	// Сюда же можно добавить консьюмер Kafka/RabbitMQ, если он реализует Run(ctx)
-	runners := []Runner{
+	runners := []transport.Runner{
 		httpServer,
 		// kafkaConsumer,
 	}

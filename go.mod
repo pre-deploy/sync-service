@@ -7,7 +7,6 @@ require (
 	github.com/getkin/kin-openapi v0.153.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/oapi-codegen/runtime v1.9.1
-	github.com/pre-deploy/user-service v0.0.0-20261212164712-ce04855d4cd7
 	golang.org/x/sync v0.25.0
 )
 
